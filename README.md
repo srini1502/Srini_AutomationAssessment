@@ -16,6 +16,7 @@ A simple Playwright .NET + NUnit framework with Page Object Model for UI tests a
 ---------------------------------------------------------------------
 
 git clone https://github.com/srini1502/Srini_AutomationAssessment.git
+
 cd AutomationExercise
 ----------------------------------------------------------------------
 Restore/build and install the Playwright browser from PowerShell:

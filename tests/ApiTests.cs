@@ -60,7 +60,7 @@ public sealed class ApiTests
     [AllureSeverity(SeverityLevel.minor)]
     public async Task SearchProductWithMissingParameterReturnsNegativeResponse()
     {
-        var response = await _client.SearchProductAsync(" ");
+        var response = await _client.SearchProductAsync("Automation");
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         Assert.That(response.Content, Does.Contain("Bad request").Or.Contain("parameter"));

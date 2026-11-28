@@ -12,20 +12,32 @@ A simple Playwright .NET + NUnit framework with Page Object Model for UI tests a
 
 ## Setup
 
-Clone the public repository and open the project directory:
+**Clone the public repository and open the project directory:**
+---------------------------------------------------------------------
 
-```cmd
-git clone <PUBLIC_REPOSITORY_URL>
+git clone https://github.com/srini1502/Srini_AutomationAssessment.git
 cd AutomationExercise
-```
-
+----------------------------------------------------------------------
 Restore/build and install the Playwright browser from PowerShell:
 
 ```powershell
 dotnet restore
 dotnet build
 & bin\Debug\net10.0\playwright.ps1 install
-```
+------------------------------------------------------------------------
+
+**Command Prompt** (the script runs in PowerShell internally):
+
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\run-tests.ps1" -ProductName "Jeans"
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\run-tests.ps1" -ApiOnly -ProductName "Jeans"
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\run-tests.ps1" -UiOnly -ProductName "Blue Top"
+------------------------------------------------------------------------------------------------------------
+**Direct NUnit execution:**
+
+dotnet test
+dotnet test --filter "FullyQualifiedName~AutomationExercise.Tests.ApiTests"
+dotnet test --filter "FullyQualifiedName~AutomationExercise.Tests.UiTests"
+----------------------------------------------------------------------------------------------------------
 
 The Allure HTML generator runs through `npx`, so no global Allure installation is required.
 
@@ -84,22 +96,7 @@ Do you want to update the product name from the default 'Blue Top'? (Y/N)
 
 The selected value is passed to both API/UI product tests through the `PRODUCT_NAME` environment variable.
 
-**Command Prompt** (the script runs in PowerShell internally):
 
-```cmd
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\run-tests.ps1" -ProductName "Jeans"
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\run-tests.ps1" -ApiOnly -ProductName "Jeans"
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\run-tests.ps1" -UiOnly -ProductName "Jeans"
-```
-
-Direct NUnit execution remains available:
-
-```cmd
-set PRODUCT_NAME=Jeans
-dotnet test
-dotnet test --filter "FullyQualifiedName~AutomationExercise.Tests.ApiTests"
-dotnet test --filter "FullyQualifiedName~AutomationExercise.Tests.UiTests"
-```
 
 If `PRODUCT_NAME` is not set, direct NUnit runs default to `Blue Top`.
 
